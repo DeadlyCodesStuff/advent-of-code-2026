@@ -28,6 +28,12 @@
         var top = Solver.TopThree(Solver.CountIds(Solver.Parse(Example)));
         Assert.Equal(new[] { 57, 43, 76 }, top);
     }
+    [Fact]
+    public void BottomThree_ReturnsIdsNotCounts()
+    {
+        var bottom = Solver.BottomThree(Solver.CountIds(Solver.Parse(Example)));
+        Assert.Equal(new[] { 55, 45, 78 }, bottom);
+    }
 
     [Fact]
     public void Product_MatchesExampleAnswer()

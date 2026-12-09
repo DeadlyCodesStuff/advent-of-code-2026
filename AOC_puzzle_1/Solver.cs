@@ -29,5 +29,10 @@ public static class Solver
         long Fval = (long)ids[0] * ids[1] * ids[2];
         return Fval; 
     }
+    public static List<int> BottomThree(Dictionary<int,int> counts)
+    {
+        var bottom3values = counts.OrderBy(v => v.Value).Take(3).Select(v => v.Key + 1).ToList();
+        return bottom3values;
+    }
     
 }
