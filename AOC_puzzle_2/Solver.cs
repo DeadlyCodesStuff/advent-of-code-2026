@@ -35,5 +35,21 @@ public static class Solver
         }
         return total;
     }
+    public static string Order(string program)
+    {
+        var Values = new Dictionary<char, int>
+        {
+            ['r'] = 1,
+            ['o'] = 6,
+            ['y'] = 5,
+            ['g'] = 4,
+            ['b'] = 3,
+            ['v'] = 2
+
+        };
+        var OrderedProgam = String.Concat(program.OrderBy(t => Values[t]));
+        return OrderedProgam;
+        
+    }
 
 }

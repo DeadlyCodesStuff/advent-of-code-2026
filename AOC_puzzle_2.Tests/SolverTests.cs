@@ -13,4 +13,24 @@ public class SolverTests
         Assert.Equal(expected, Solver.StepsCount(program));
     }
 
+    [Theory]
+    [InlineData("rybryb", 32)]
+    [InlineData("vrvbvg", 33)]
+    [InlineData("groovyyoyo", 55)]
+    [InlineData("roygbvroygbvroygbv", 103)]
+    
+    public void OrderedSteps_MatchExample(string program, int expected)
+    {
+        Assert.Equal(expected, Solver.StepsCount(Solver.Order(program)));
+    }
+
+    [Theory]
+    [InlineData("rybryb", "rrbbyy")]
+    [InlineData("vrvbvg", "rvvvbg")]
+
+    public void Order_MatchesExamples(string program, string expected)
+    {
+        Assert.Equal(expected, Solver.Order(program));
+    }
+
 }

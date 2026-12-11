@@ -31,7 +31,7 @@ public static class Solver
     }
     public static List<int> BottomThree(Dictionary<int,int> counts)
     {
-        var bottom3values = counts.OrderBy(v => v.Value).Take(3).Select(v => v.Key + 1).ToList();
+        var bottom3values = counts.OrderBy(v => v.Value).Take(3).Select(v => v.Key).ToList();
         return bottom3values;
     }
     
